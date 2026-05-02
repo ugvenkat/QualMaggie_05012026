@@ -1,0 +1,86 @@
+# --- Core .NET build artifacts (bin/ and obj/ intentionally NOT ignored) ---
+# bin/
+# obj/
+
+# --- User-specific files ---
+*.user
+*.userosscache
+*.suo
+*.sln.docstates
+*.userprefs
+
+# --- Visual Studio cache ---
+.vs/
+.vscode/
+*.psess
+*.vsp
+*.vspx
+
+# --- Build results ---
+*.dll
+*.exe
+*.appx
+*.appxrecipe
+*.msix
+*.msixupload
+*.msixbundle
+*.appxbundle
+*.cache
+*.pdb
+
+# --- NuGet packages ---
+*.nupkg
+*.snupkg
+packages/
+*.nuget.props
+*.nuget.targets
+
+# --- Logs ---
+*.log
+
+# --- Temporary files ---
+*.tmp
+*.temp
+*.bak
+*.old
+
+# --- Publish output ---
+/publish/
+/out/
+
+# --- Rider / JetBrains ---
+.idea/
+*.sln.iml
+
+# --- Resharper ---
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+# --- Coverage ---
+coverage/
+*.coverage
+*.coveragexml
+
+# --- OS files ---
+.DS_Store
+Thumbs.db
+
+# --- Node (if you have UI assets) ---
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# --- Python (if any scripts exist) ---
+__pycache__/
+*.pyc
+
+# --- SQL backups ---
+*.bak
+*.mdf
+*.ldf
+
+# --- Data folders (optional, comment out if you want to track them) ---
+data/input/
+data/backup/
+data/errors/

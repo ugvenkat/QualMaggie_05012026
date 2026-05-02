@@ -1,0 +1,694 @@
+[
+  {
+    "ContainingType": "QualMaggie.Api.Endpoints.BacktestEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapBacktestEndpoints\u003Eb__0_2",
+    "RelativePath": "api/backtest",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "BacktestList"
+  },
+  {
+    "ContainingType": "QualMaggie.Api.Endpoints.BacktestEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapBacktestEndpoints\u003Eb__0_3",
+    "RelativePath": "api/backtest/{runId:int}",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "runId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "BacktestGet"
+  },
+  {
+    "ContainingType": "QualMaggie.Api.Endpoints.BacktestEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapBacktestEndpoints\u003Eb__0_6",
+    "RelativePath": "api/backtest/{runId:int}",
+    "HttpMethod": "DELETE",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "runId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "BacktestDelete",
+    "Summary": "Delete a backtest run with cascade. Live data is never touched."
+  },
+  {
+    "ContainingType": "QualMaggie.Api.Endpoints.BacktestEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapBacktestEndpoints\u003Eb__0_1",
+    "RelativePath": "api/backtest/{runId:int}/cancel",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "runId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "BacktestCancel",
+    "Summary": "Signal cancellation to a running backtest."
+  },
+  {
+    "ContainingType": "QualMaggie.Api.Endpoints.BacktestEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapBacktestEndpoints\u003Eb__0_5",
+    "RelativePath": "api/backtest/{runId:int}/snapshots",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "runId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "BacktestSnapshots"
+  },
+  {
+    "ContainingType": "QualMaggie.Api.Endpoints.BacktestEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapBacktestEndpoints\u003Eb__0_4",
+    "RelativePath": "api/backtest/{runId:int}/trades",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "runId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "limit",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "offset",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "BacktestTrades"
+  },
+  {
+    "ContainingType": "QualMaggie.Api.Endpoints.BacktestEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapBacktestEndpoints\u003Eb__0_0",
+    "RelativePath": "api/backtest/run",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "req",
+        "Type": "QualMaggie.Api.Models.Requests.BacktestRunRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "BacktestRun",
+    "Summary": "Start a backtest as a background task. Returns 202 with runId."
+  },
+  {
+    "ContainingType": "QualMaggie.Api.Endpoints.DataEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapDataEndpoints\u003Eb__1_4",
+    "RelativePath": "api/data/backfill",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "req",
+        "Type": "QualMaggie.Api.Models.Requests.BackfillRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "DataBackfill"
+  },
+  {
+    "ContainingType": "QualMaggie.Api.Endpoints.DataEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapDataEndpoints\u003Eb__1_7",
+    "RelativePath": "api/data/backup-status",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "BackupStatus"
+  },
+  {
+    "ContainingType": "QualMaggie.Api.Endpoints.DataEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapDataEndpoints\u003Eb__1_11",
+    "RelativePath": "api/data/hard-reset",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "req",
+        "Type": "QualMaggie.Api.Models.Requests.HardResetRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "HardReset"
+  },
+  {
+    "ContainingType": "QualMaggie.Api.Endpoints.DataEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapDataEndpoints\u003Eb__1_0",
+    "RelativePath": "api/data/import-csv",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "ImportCsv"
+  },
+  {
+    "ContainingType": "QualMaggie.Api.Endpoints.DataEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapDataEndpoints\u003Eb__1_1",
+    "RelativePath": "api/data/import-folder",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "ImportFolder"
+  },
+  {
+    "ContainingType": "QualMaggie.Api.Endpoints.DataEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapDataEndpoints\u003Eb__1_5",
+    "RelativePath": "api/data/macro-events",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "req",
+        "Type": "QualMaggie.Api.Models.Requests.MacroEventRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "MacroEventAdd"
+  },
+  {
+    "ContainingType": "QualMaggie.Api.Endpoints.DataEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapDataEndpoints\u003Eb__1_8",
+    "RelativePath": "api/data/merge-csvs",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "MergeCsvs"
+  },
+  {
+    "ContainingType": "QualMaggie.Api.Endpoints.DataEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapDataEndpoints\u003Eb__1_9",
+    "RelativePath": "api/data/merge-status/{jobId}",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "jobId",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "MergeStatus"
+  },
+  {
+    "ContainingType": "QualMaggie.Api.Endpoints.DataEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapDataEndpoints\u003Eb__1_10",
+    "RelativePath": "api/data/reset-backtests",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "ResetBacktests"
+  },
+  {
+    "ContainingType": "QualMaggie.Api.Endpoints.DataEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapDataEndpoints\u003Eb__1_6",
+    "RelativePath": "api/data/status",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "detailed",
+        "Type": "System.Boolean",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "DataStatus"
+  },
+  {
+    "ContainingType": "QualMaggie.Api.Endpoints.DataEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapDataEndpoints\u003Eb__1_2",
+    "RelativePath": "api/data/update",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "DataUpdate"
+  },
+  {
+    "ContainingType": "QualMaggie.Api.Endpoints.DataEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapDataEndpoints\u003Eb__1_3",
+    "RelativePath": "api/data/update-earnings",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "DataUpdateEarnings"
+  },
+  {
+    "ContainingType": "QualMaggie.Api.Endpoints.MarketEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapMarketEndpoints\u003Eb__0_0",
+    "RelativePath": "api/market/status",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "MarketStatus",
+    "Summary": "Current market filter status - drives the global Healthy/Unhealthy flag."
+  },
+  {
+    "ContainingType": "QualMaggie.Api.Endpoints.MorningRoutineEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapMorningRoutineEndpoints\u003Eb__1_0",
+    "RelativePath": "api/morning-routine",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "MorningRoutineRun",
+    "Summary": "Run the once-per-day housekeeping routine. Returns 202 with jobKey."
+  },
+  {
+    "ContainingType": "QualMaggie.Api.Endpoints.MorningRoutineEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapMorningRoutineEndpoints\u003Eb__1_1",
+    "RelativePath": "api/morning-routine/status/{jobKey}",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "jobKey",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "MorningRoutineStatus"
+  },
+  {
+    "ContainingType": "QualMaggie.Api.Endpoints.PerformanceEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapPerformanceEndpoints\u003Eb__0_0",
+    "RelativePath": "api/performance",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "PerformanceLatest"
+  },
+  {
+    "ContainingType": "QualMaggie.Api.Endpoints.PerformanceEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapPerformanceEndpoints\u003Eb__0_1",
+    "RelativePath": "api/performance/snapshots",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "PerformanceSnapshots"
+  },
+  {
+    "ContainingType": "QualMaggie.Api.Endpoints.PositionEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapPositionEndpoints\u003Eb__0_0",
+    "RelativePath": "api/positions",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "OpenPositions"
+  },
+  {
+    "ContainingType": "QualMaggie.Api.Endpoints.PositionEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapPositionEndpoints\u003Eb__0_1",
+    "RelativePath": "api/positions/history",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "limit",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "offset",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "PositionHistory"
+  },
+  {
+    "ContainingType": "QualMaggie.Api.Endpoints.ScanEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapScanEndpoints\u003Eb__0_1",
+    "RelativePath": "api/scan/latest",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "ScanLatest",
+    "Summary": "Same as POST /api/scan/run with no body - returns latest scan results."
+  },
+  {
+    "ContainingType": "QualMaggie.Api.Endpoints.ScanEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapScanEndpoints\u003Eb__0_0",
+    "RelativePath": "api/scan/run",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "req",
+        "Type": "QualMaggie.Api.Models.Requests.ScanRequest",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "ScanRun",
+    "Summary": "Run the daily scan and return ranked candidates."
+  },
+  {
+    "ContainingType": "QualMaggie.Api.Endpoints.SettingsEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapSettingsEndpoints\u003Eb__0_0",
+    "RelativePath": "api/settings",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "SettingsGet"
+  },
+  {
+    "ContainingType": "QualMaggie.Api.Endpoints.SettingsEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapSettingsEndpoints\u003Eb__0_1",
+    "RelativePath": "api/settings",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "patch",
+        "Type": "System.Collections.Generic.Dictionary\u00602[[System.String, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Text.Json.JsonElement, System.Text.Json, Version=9.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51]]",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "SettingsPatch"
+  },
+  {
+    "ContainingType": "QualMaggie.Api.Endpoints.PositionEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapPositionEndpoints\u003Eb__0_2",
+    "RelativePath": "api/trades",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "limit",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "offset",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "LiveTradesHistory"
+  },
+  {
+    "ContainingType": "QualMaggie.Api.Endpoints.PositionEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapPositionEndpoints\u003Eb__0_3",
+    "RelativePath": "api/trades/{tradeId:int}",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "tradeId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "TradeGet"
+  },
+  {
+    "ContainingType": "QualMaggie.Api.Endpoints.HealthEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapHealthEndpoints\u003Eb__0_0",
+    "RelativePath": "health",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "Health",
+    "Description": "Returns 200 if the API can connect to SQL Server. Used by Docker healthcheck. This is NOT a full operational health rollup - see /api/data/backup-status etc.",
+    "Summary": "Liveness probe - checks API is running and DB is reachable."
+  }
+]

@@ -1,0 +1,750 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "QualMaggie.Api",
+    "version": "1.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "QualMaggie.Api"
+        ],
+        "operationId": "Health",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/market/status": {
+      "get": {
+        "tags": [
+          "QualMaggie.Api"
+        ],
+        "operationId": "MarketStatus",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/scan/run": {
+      "post": {
+        "tags": [
+          "QualMaggie.Api"
+        ],
+        "operationId": "ScanRun",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScanRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/scan/latest": {
+      "get": {
+        "tags": [
+          "QualMaggie.Api"
+        ],
+        "operationId": "ScanLatest",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/backtest/run": {
+      "post": {
+        "tags": [
+          "QualMaggie.Api"
+        ],
+        "operationId": "BacktestRun",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BacktestRunRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/backtest/{runId}/cancel": {
+      "post": {
+        "tags": [
+          "QualMaggie.Api"
+        ],
+        "operationId": "BacktestCancel",
+        "parameters": [
+          {
+            "name": "runId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/backtest": {
+      "get": {
+        "tags": [
+          "QualMaggie.Api"
+        ],
+        "operationId": "BacktestList",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/backtest/{runId}": {
+      "get": {
+        "tags": [
+          "QualMaggie.Api"
+        ],
+        "operationId": "BacktestGet",
+        "parameters": [
+          {
+            "name": "runId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "QualMaggie.Api"
+        ],
+        "operationId": "BacktestDelete",
+        "parameters": [
+          {
+            "name": "runId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/backtest/{runId}/trades": {
+      "get": {
+        "tags": [
+          "QualMaggie.Api"
+        ],
+        "operationId": "BacktestTrades",
+        "parameters": [
+          {
+            "name": "runId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/backtest/{runId}/snapshots": {
+      "get": {
+        "tags": [
+          "QualMaggie.Api"
+        ],
+        "operationId": "BacktestSnapshots",
+        "parameters": [
+          {
+            "name": "runId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/positions": {
+      "get": {
+        "tags": [
+          "QualMaggie.Api"
+        ],
+        "operationId": "OpenPositions",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/positions/history": {
+      "get": {
+        "tags": [
+          "QualMaggie.Api"
+        ],
+        "operationId": "PositionHistory",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/trades": {
+      "get": {
+        "tags": [
+          "QualMaggie.Api"
+        ],
+        "operationId": "LiveTradesHistory",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/trades/{tradeId}": {
+      "get": {
+        "tags": [
+          "QualMaggie.Api"
+        ],
+        "operationId": "TradeGet",
+        "parameters": [
+          {
+            "name": "tradeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/performance": {
+      "get": {
+        "tags": [
+          "QualMaggie.Api"
+        ],
+        "operationId": "PerformanceLatest",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/performance/snapshots": {
+      "get": {
+        "tags": [
+          "QualMaggie.Api"
+        ],
+        "operationId": "PerformanceSnapshots",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/data/import-csv": {
+      "post": {
+        "tags": [
+          "QualMaggie.Api"
+        ],
+        "operationId": "ImportCsv",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/data/import-folder": {
+      "post": {
+        "tags": [
+          "QualMaggie.Api"
+        ],
+        "operationId": "ImportFolder",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/data/update": {
+      "post": {
+        "tags": [
+          "QualMaggie.Api"
+        ],
+        "operationId": "DataUpdate",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/data/update-earnings": {
+      "post": {
+        "tags": [
+          "QualMaggie.Api"
+        ],
+        "operationId": "DataUpdateEarnings",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/data/backfill": {
+      "post": {
+        "tags": [
+          "QualMaggie.Api"
+        ],
+        "operationId": "DataBackfill",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BackfillRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/data/macro-events": {
+      "post": {
+        "tags": [
+          "QualMaggie.Api"
+        ],
+        "operationId": "MacroEventAdd",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MacroEventRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/data/status": {
+      "get": {
+        "tags": [
+          "QualMaggie.Api"
+        ],
+        "operationId": "DataStatus",
+        "parameters": [
+          {
+            "name": "detailed",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/data/backup-status": {
+      "get": {
+        "tags": [
+          "QualMaggie.Api"
+        ],
+        "operationId": "BackupStatus",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/data/merge-csvs": {
+      "post": {
+        "tags": [
+          "QualMaggie.Api"
+        ],
+        "operationId": "MergeCsvs",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/data/merge-status/{jobId}": {
+      "get": {
+        "tags": [
+          "QualMaggie.Api"
+        ],
+        "operationId": "MergeStatus",
+        "parameters": [
+          {
+            "name": "jobId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/data/reset-backtests": {
+      "post": {
+        "tags": [
+          "QualMaggie.Api"
+        ],
+        "operationId": "ResetBacktests",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/data/hard-reset": {
+      "post": {
+        "tags": [
+          "QualMaggie.Api"
+        ],
+        "operationId": "HardReset",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HardResetRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/settings": {
+      "get": {
+        "tags": [
+          "QualMaggie.Api"
+        ],
+        "operationId": "SettingsGet",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "QualMaggie.Api"
+        ],
+        "operationId": "SettingsPatch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": { }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/morning-routine": {
+      "post": {
+        "tags": [
+          "QualMaggie.Api"
+        ],
+        "operationId": "MorningRoutineRun",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/morning-routine/status/{jobKey}": {
+      "get": {
+        "tags": [
+          "QualMaggie.Api"
+        ],
+        "operationId": "MorningRoutineStatus",
+        "parameters": [
+          {
+            "name": "jobKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BackfillRequest": {
+        "required": [
+          "startDate"
+        ],
+        "type": "object",
+        "properties": {
+          "startDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "endDate": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "symbols": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "BacktestRunRequest": {
+        "required": [
+          "endDate",
+          "runName",
+          "startDate"
+        ],
+        "type": "object",
+        "properties": {
+          "runName": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "startDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "endDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "initialCapital": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "HardResetRequest": {
+        "required": [
+          "confirmation"
+        ],
+        "type": "object",
+        "properties": {
+          "confirmation": {
+            "minLength": 1,
+            "pattern": "^CONFIRM$",
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "MacroEventRequest": {
+        "required": [
+          "eventDate",
+          "eventName"
+        ],
+        "type": "object",
+        "properties": {
+          "eventDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "eventName": {
+            "maxLength": 50,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ScanRequest": {
+        "type": "object",
+        "properties": {
+          "asOfDate": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}
